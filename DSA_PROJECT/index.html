@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DSA Visualizer</title>
+
+    <link rel="stylesheet" href="components/navbar.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <div id="navbar"></div>
+
+
+    <!-- =====================================
+         MAIN APPLICATION AREA
+    ====================================== -->
+
+    <main id="app">
+
+        <!-- Default Home Screen -->
+
+        <section id="home-screen">
+
+            <div class="home-content">
+
+                <div class="home-logo">
+                    DSA<span>.</span>
+                </div>
+
+                <div class="home-subtitle">
+                    DATA STRUCTURES & ALGORITHMS
+                </div>
+
+                <div class="home-line"></div>
+
+                <p>
+                    Select a data structure from the navigation bar
+                    to start visualizing.
+                </p>
+
+                <div class="home-hint">
+                    TREE · LINKED LIST · QUEUE · STACK
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             VISUALIZER FRAME
+
+             All existing pages load here.
+        ====================================== -->
+
+        <iframe
+            id="visualizer-frame"
+            title="DSA Visualizer"
+            frameborder="0"
+        ></iframe>
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="components/navbar.js"></script>
+
+</body>
+
+</html>

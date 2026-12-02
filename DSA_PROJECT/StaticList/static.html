@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static List Visualizer</title>
+    <link rel="stylesheet" href="static.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+
+                <div>
+                    <h1>Static List</h1>
+                    <p>Data Structures Visualizer</p>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                Interactive
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-content">
+
+            <!-- Left Control Panel -->
+            <aside class="sidebar">
+
+                <section class="panel">
+                    <div class="panel-title">
+                        <span>List Configuration</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="capacityInput">Capacity</label>
+
+                        <input
+                            id="capacityInput"
+                            type="number"
+                            min="1"
+                            max="20"
+                            value="8"
+                        >
+                    </div>
+
+                    <button id="createBtn" class="btn btn-primary">
+                        Create List
+                    </button>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-title">
+                        <span>Operations</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="valueInput">Value</label>
+
+                        <input
+                            id="valueInput"
+                            type="number"
+                            placeholder="Enter value"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="indexInput">Index</label>
+
+                        <input
+                            id="indexInput"
+                            type="number"
+                            min="0"
+                            placeholder="Enter index"
+                        >
+                    </div>
+
+                    <div class="button-grid">
+                        <button id="insertBtn" class="btn">
+                            Insert
+                        </button>
+
+                        <button id="deleteBtn" class="btn">
+                            Delete
+                        </button>
+
+                        <button id="updateBtn" class="btn">
+                            Update
+                        </button>
+
+                        <button id="searchBtn" class="btn">
+                            Search
+                        </button>
+                    </div>
+
+                    <button id="clearBtn" class="btn btn-danger full-width">
+                        Clear List
+                    </button>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-title">
+                        <span>Quick Actions</span>
+                    </div>
+
+                    <div class="button-stack">
+                        <button id="randomBtn" class="btn">
+                            Generate Random List
+                        </button>
+
+                        <button id="resetBtn" class="btn">
+                            Reset
+                        </button>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- Visualization Area -->
+            <section class="workspace">
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-label">Capacity</span>
+                        <strong id="capacityStat">8</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Size</span>
+                        <strong id="sizeStat">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Free Slots</span>
+                        <strong id="freeStat">8</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">Last Operation</span>
+                        <strong id="operationStat">None</strong>
+                    </div>
+
+                </div>
+
+                <!-- Visualization -->
+                <section class="visual-panel">
+
+                    <div class="visual-header">
+                        <div>
+                            <h2>Memory Representation</h2>
+                            <p>Static list stored in contiguous memory</p>
+                        </div>
+
+                        <div class="memory-label">
+                            ARRAY
+                        </div>
+                    </div>
+
+                    <div id="listContainer" class="list-container">
+                        <!-- Generated by JavaScript -->
+                    </div>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">∅</div>
+                        <h3>List is Empty</h3>
+                        <p>Insert an element to begin visualization.</p>
+                    </div>
+
+                </section>
+
+                <!-- Operation Log -->
+                <section class="log-panel">
+
+                    <div class="log-header">
+                        <h2>Operation Log</h2>
+
+                        <button id="clearLogBtn" class="text-button">
+                            Clear
+                        </button>
+                    </div>
+
+                    <div id="logContainer" class="log-container">
+                        <div class="log-item system">
+                            <span class="log-marker"></span>
+                            <span>Static list initialized.</span>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Explanation -->
+                <section class="info-panel">
+
+                    <div class="info-column">
+                        <h3>Static List</h3>
+
+                        <p>
+                            A static list uses a fixed-size contiguous memory
+                            structure. The capacity is decided when the list
+                            is created and cannot automatically grow.
+                        </p>
+                    </div>
+
+                    <div class="info-column">
+                        <h3>Complexity</h3>
+
+                        <div class="complexity-list">
+                            <div>
+                                <span>Access</span>
+                                <strong>O(1)</strong>
+                            </div>
+
+                            <div>
+                                <span>Search</span>
+                                <strong>O(n)</strong>
+                            </div>
+
+                            <div>
+                                <span>Insertion</span>
+                                <strong>O(n)</strong>
+                            </div>
+
+                            <div>
+                                <span>Deletion</span>
+                                <strong>O(n)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>DSA Visualizer</span>
+            <span>Static List</span>
+        </footer>
+
+    </div>
+
+    <script src="static.js"></script>
+</body>
+</html>

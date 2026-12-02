@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AVL Tree Visualizer</title>
+
+    <link rel="stylesheet" href="avl.css">
+
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <h1>AVL Tree</h1>
+
+            <p>Interactive Self-Balancing Tree Visualization</p>
+
+        </header>
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+
+            <!-- Control Panel -->
+
+            <section class="control-panel">
+
+                <h2>AVL Operations</h2>
+
+
+                <!-- Input -->
+
+                <div class="input-group">
+
+                    <input
+                        type="number"
+                        id="nodeValue"
+                        placeholder="Enter value"
+                    >
+
+                </div>
+
+
+                <!-- Main Operations -->
+
+                <div class="button-group">
+
+                    <button id="insertBtn">
+                        Insert
+                    </button>
+
+                    <button id="deleteBtn">
+                        Delete
+                    </button>
+
+                    <button id="searchBtn">
+                        Search
+                    </button>
+
+                    <button id="resetBtn">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- Traversals -->
+
+                <h3>Traversals</h3>
+
+                <div class="button-group">
+
+                    <button id="inorderBtn">
+                        Inorder
+                    </button>
+
+                    <button id="preorderBtn">
+                        Preorder
+                    </button>
+
+                    <button id="postorderBtn">
+                        Postorder
+                    </button>
+
+                </div>
+
+
+                <!-- Output -->
+
+                <div class="output-box">
+
+                    <h3>Output</h3>
+
+                    <p id="output">
+                        Enter a value and select an operation.
+                    </p>
+
+                </div>
+
+
+                <!-- Statistics -->
+
+                <div class="statistics">
+
+                    <div class="stat">
+
+                        <span class="stat-title">
+                            Nodes
+                        </span>
+
+                        <span id="nodeCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-title">
+                            Height
+                        </span>
+
+                        <span id="treeHeight">
+                            0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Balance Factor -->
+
+                <div class="balance-info">
+
+                    <h3>AVL Information</h3>
+
+                    <p>
+                        Balance Factor =
+                        Height(Left) − Height(Right)
+                    </p>
+
+                    <p>
+                        Valid range:
+                        <strong>-1, 0, +1</strong>
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- Visualization -->
+
+            <section class="visualization-panel">
+
+                <h2>AVL Tree Visualization</h2>
+
+                <div id="canvas-container"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="avl.js"></script>
+
+    <script src="avlSketch.js"></script>
+
+</body>
+
+</html>

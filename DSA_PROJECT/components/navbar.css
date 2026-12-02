@@ -1,0 +1,812 @@
+/* =====================================================
+   DSA VISUALIZER
+   GLOBAL NAVBAR + HOME SCREEN
+===================================================== */
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+
+    --background: #070b12;
+
+    --navbar: #080d16;
+
+    --surface: #0c121d;
+
+    --surface-hover: #111a28;
+
+    --border: #1d2b3f;
+
+    --border-light: #263850;
+
+    --gold: #d4af37;
+
+    --gold-bright: #f0ca55;
+
+    --text: #e8edf5;
+
+    --muted: #6f7d90;
+
+    --muted-dark: #3f4c5e;
+
+    /* Structure colors */
+
+    --tree: #b889ff;
+
+    --linked: #35d9ff;
+
+    --queue: #ffad4d;
+
+    --stack: #4ee69a;
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+
+body {
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.topbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 58px;
+
+    z-index: 10000;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 22px;
+
+    background: var(--navbar);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.brand {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding-right: 25px;
+
+    border-right: 1px solid var(--border);
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+}
+
+
+.brand-main {
+
+    color: var(--gold);
+
+    font-family: monospace;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+}
+
+
+.brand-slash {
+
+    color: #4c5b70;
+
+    font-family: monospace;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+
+.brand-sub {
+
+    color: #aeb8c7;
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navigation {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    margin-left: 20px;
+
+}
+
+
+.nav-item {
+
+    position: relative;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+/* =====================================================
+   NAV BUTTON
+===================================================== */
+
+.nav-button {
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 0 14px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #9ba8ba;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+
+}
+
+
+.nav-button:hover {
+
+    background: var(--surface-hover);
+
+    border-color: var(--border-light);
+
+}
+
+
+/* =====================================================
+   NAV COLORS
+===================================================== */
+
+.tree-button:hover {
+
+    color: var(--tree);
+
+}
+
+
+.linked-button:hover {
+
+    color: var(--linked);
+
+}
+
+
+.queue-link:hover {
+
+    color: var(--queue);
+
+}
+
+
+.stack-link:hover {
+
+    color: var(--stack);
+
+}
+
+
+.arrow {
+
+    color: #526176;
+
+    font-size: 9px;
+
+    transition: transform 0.2s ease;
+
+}
+
+
+.nav-item:hover .arrow {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* =====================================================
+   DROPDOWN
+===================================================== */
+
+.dropdown {
+
+    position: absolute;
+
+    top: 51px;
+
+    left: 0;
+
+    min-width: 235px;
+
+    padding: 7px;
+
+    background: #0b111b;
+
+    border: 1px solid var(--border-light);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.55);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-6px);
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease,
+        visibility 0.15s ease;
+
+}
+
+
+/* Gold top accent */
+
+.dropdown::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -1px;
+
+    left: 12px;
+
+    width: 38px;
+
+    height: 2px;
+
+    background: var(--gold);
+
+}
+
+
+/* Show dropdown */
+
+.nav-item:hover .dropdown {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+
+/* =====================================================
+   DROPDOWN LINKS
+===================================================== */
+
+.dropdown a {
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 12px;
+
+    color: #aab5c5;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    transition: 0.15s ease;
+
+}
+
+
+.dropdown a:hover {
+
+    background: #131d2c;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   COLORED DOTS
+===================================================== */
+
+.menu-dot {
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+}
+
+
+.bst-dot {
+    background: #58c7ff;
+    box-shadow: 0 0 7px rgba(88, 199, 255, 0.4);
+}
+
+
+.avl-dot {
+    background: var(--gold);
+    box-shadow: 0 0 7px rgba(212, 175, 55, 0.4);
+}
+
+
+.singly-dot {
+    background: #ff6b9d;
+}
+
+
+.doubly-dot {
+    background: #a78bfa;
+}
+
+
+.circular-dot {
+    background: #35d39a;
+}
+
+
+.static-dot {
+    background: #ff7657;
+}
+
+
+/* =====================================================
+   RIGHT SIDE
+===================================================== */
+
+.nav-right {
+
+    margin-left: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.status-dot {
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #36e68a;
+
+    box-shadow:
+        0 0 8px rgba(54, 230, 138, 0.7);
+
+}
+
+
+.status-text {
+
+    color: #566478;
+
+    font-family: monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =====================================================
+   HOME BUTTON
+===================================================== */
+
+.home-button {
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 14px;
+
+    margin-left: 14px;
+
+    border: 1px solid #5c4b22;
+
+    background: #151208;
+
+    color: var(--gold);
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+
+}
+
+
+.home-button:hover {
+
+    color: #080808;
+
+    background: var(--gold);
+
+    border-color: var(--gold);
+
+}
+
+
+/* =====================================================
+   MAIN APPLICATION AREA
+===================================================== */
+
+#app {
+
+    position: absolute;
+
+    top: 58px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh - 58px);
+
+}
+
+
+/* =====================================================
+   HOME SCREEN
+===================================================== */
+
+#home-screen {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        linear-gradient(
+            rgba(7, 11, 18, 0.96),
+            rgba(7, 11, 18, 0.96)
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 39px,
+            rgba(40, 65, 95, 0.12) 40px
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 39px,
+            rgba(40, 65, 95, 0.12) 40px
+        );
+
+}
+
+
+.home-content {
+
+    text-align: center;
+
+    user-select: none;
+
+}
+
+
+.home-logo {
+
+    color: #e8edf5;
+
+    font-family: monospace;
+
+    font-size: clamp(55px, 8vw, 100px);
+
+    font-weight: 900;
+
+    letter-spacing: -6px;
+
+}
+
+
+.home-logo span {
+
+    color: var(--gold);
+
+}
+
+
+.home-subtitle {
+
+    margin-top: 12px;
+
+    color: #718096;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+}
+
+
+.home-line {
+
+    width: 70px;
+
+    height: 2px;
+
+    margin: 25px auto;
+
+    background: var(--gold);
+
+}
+
+
+.home-content p {
+
+    color: #59677a;
+
+    font-family: monospace;
+
+    font-size: 11px;
+
+}
+
+
+.home-hint {
+
+    margin-top: 25px;
+
+    color: #354255;
+
+    font-family: monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =====================================================
+   VISUALIZER IFRAME
+===================================================== */
+
+#visualizer-frame {
+
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: #080c14;
+
+}
+
+
+/* =====================================================
+   ACTIVE NAV ITEM
+===================================================== */
+
+.nav-button.active {
+
+    background: #111a27;
+
+    border-color: var(--border-light);
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .brand-sub,
+    .status-text {
+
+        display: none;
+
+    }
+
+    .brand {
+
+        padding-right: 15px;
+
+    }
+
+    .navigation {
+
+        margin-left: 10px;
+
+    }
+
+    .nav-button {
+
+        padding: 0 9px;
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .topbar {
+
+        padding: 0 10px;
+
+    }
+
+    .brand {
+
+        border-right: none;
+
+    }
+
+    .brand-slash {
+
+        display: none;
+
+    }
+
+    .navigation {
+
+        gap: 0;
+
+    }
+
+    .nav-button {
+
+        padding: 0 6px;
+
+        font-size: 8px;
+
+    }
+
+    .nav-right {
+
+        display: none;
+
+    }
+
+}

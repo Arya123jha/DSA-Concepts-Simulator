@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Stack Visualizer</title>
+
+    <link
+        rel="stylesheet"
+        href="stack.css"
+    >
+
+    <!-- p5.js -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js">
+    </script>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+        <h1>Stack</h1>
+
+        <p>
+            Interactive Last-In, First-Out Data Structure Visualization
+        </p>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- =========================
+             CONTROL PANEL
+        ========================== -->
+
+        <section class="control-panel">
+
+            <h2>Stack Operations</h2>
+
+
+            <!-- CAPACITY -->
+
+            <div class="input-group">
+
+                <label for="capacity">
+                    Stack Capacity
+                </label>
+
+                <input
+                    type="number"
+                    id="capacity"
+                    value="5"
+                    min="1"
+                    max="10"
+                >
+
+            </div>
+
+
+            <!-- VALUE -->
+
+            <div class="input-group">
+
+                <label for="stackValue">
+                    Enter Value
+                </label>
+
+                <input
+                    type="number"
+                    id="stackValue"
+                    placeholder="Enter value"
+                >
+
+            </div>
+
+
+            <!-- OPERATIONS -->
+
+            <div class="button-group">
+
+                <button id="pushBtn">
+                    Push
+                </button>
+
+                <button id="popBtn">
+                    Pop
+                </button>
+
+                <button id="peekBtn">
+                    Peek
+                </button>
+
+                <button id="searchBtn">
+                    Search
+                </button>
+
+                <button id="displayBtn">
+                    Display
+                </button>
+
+                <button id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+
+
+            <!-- OUTPUT -->
+
+            <div class="output-box">
+
+                <h3>Output</h3>
+
+                <p id="output">
+                    Enter a value and select an operation.
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================== -->
+
+            <div class="statistics">
+
+
+                <div class="stat">
+
+                    <span class="stat-title">
+                        Size
+                    </span>
+
+                    <span id="stackSize">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span class="stat-title">
+                        Capacity
+                    </span>
+
+                    <span id="stackCapacity">
+                        5
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span class="stat-title">
+                        Top
+                    </span>
+
+                    <span id="topValue">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span class="stat-title">
+                        Status
+                    </span>
+
+                    <span id="stackStatus">
+                        Empty
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 STACK INFORMATION
+            ========================== -->
+
+            <div class="stack-info">
+
+                <h3>Stack Information</h3>
+
+                <p>
+                    Principle:
+                    <strong>LIFO</strong>
+                </p>
+
+                <p>
+                    LIFO = Last In, First Out
+                </p>
+
+                <p>
+                    Insertion → <strong>Top</strong>
+                </p>
+
+                <p>
+                    Deletion → <strong>Top</strong>
+                </p>
+
+                <p>
+                    Peek → View top element
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             VISUALIZATION PANEL
+        ========================== -->
+
+        <section class="visualization-panel">
+
+            <h2>Stack Visualization</h2>
+
+
+            <!-- P5 CANVAS -->
+
+            <div id="canvas-container"></div>
+
+
+
+            <!-- =========================
+                 RIGHT SIDE INFORMATION
+            ========================== -->
+
+            <div class="visualization-info">
+
+
+                <!-- =====================
+                     OPERATION HISTORY
+                ====================== -->
+
+                <div class="history-box">
+
+                    <h3>Operation History</h3>
+
+                    <div id="history">
+
+                        <p class="history-empty">
+                            No operations yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================
+                     TIME COMPLEXITY
+                ====================== -->
+
+                <div class="complexity-box">
+
+                    <h3>Time Complexity</h3>
+
+                    <div class="complexity-grid">
+
+
+                        <div>
+
+                            <span>
+                                Push
+                            </span>
+
+                            <strong>
+                                O(1)
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Pop
+                            </span>
+
+                            <strong>
+                                O(1)
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Peek
+                            </span>
+
+                            <strong>
+                                O(1)
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Search
+                            </span>
+
+                            <strong>
+                                O(n)
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Display
+                            </span>
+
+                            <strong>
+                                O(n)
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script src="stack.js"></script>
+
+<script src="stackSketch.js"></script>
+
+
+</body>
+
+</html>

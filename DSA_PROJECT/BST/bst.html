@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Binary Search Tree Visualizer</title>
+
+    <link rel="stylesheet" href="bst.css">
+
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <h1>Binary Search Tree</h1>
+
+            <p>Interactive BST Visualization</p>
+
+        </header>
+
+
+        <!-- Main Layout -->
+
+        <main class="main-content">
+
+
+            <!-- Control Panel -->
+
+            <section class="control-panel">
+
+                <h2>BST Operations</h2>
+
+
+                <div class="input-group">
+
+                    <input
+                        type="number"
+                        id="nodeValue"
+                        placeholder="Enter value"
+                    >
+
+                </div>
+
+
+                <div class="button-group">
+
+                    <button id="insertBtn">
+                        Insert
+                    </button>
+
+                    <button id="deleteBtn">
+                        Delete
+                    </button>
+
+                    <button id="searchBtn">
+                        Search
+                    </button>
+
+                    <button id="resetBtn">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <h3>Traversals</h3>
+
+                <div class="button-group">
+
+                    <button id="inorderBtn">
+                        Inorder
+                    </button>
+
+                    <button id="preorderBtn">
+                        Preorder
+                    </button>
+
+                    <button id="postorderBtn">
+                        Postorder
+                    </button>
+
+                </div>
+
+
+                <!-- Output -->
+
+                <div class="output-box">
+
+                    <h3>Output</h3>
+
+                    <p id="output">
+                        Enter a value and select an operation.
+                    </p>
+
+                </div>
+
+
+                <!-- Statistics -->
+
+                <div class="statistics">
+
+                    <div class="stat">
+
+                        <span class="stat-title">
+                            Nodes
+                        </span>
+
+                        <span id="nodeCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-title">
+                            Height
+                        </span>
+
+                        <span id="treeHeight">
+                            0
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Visualization -->
+
+            <section class="visualization-panel">
+
+                <h2>Tree Visualization</h2>
+
+                <div id="canvas-container"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="bst.js"></script>
+
+    <script src="bstSketch.js"></script>
+
+</body>
+
+</html>

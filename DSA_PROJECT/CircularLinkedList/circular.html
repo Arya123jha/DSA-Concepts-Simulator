@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Circular Linked List | DSA Visualizer</title>
+
+    <link rel="stylesheet" href="circular.css">
+</head>
+
+<body>
+
+<main class="visualizer">
+
+    <!-- =========================================
+         TOP TITLE
+    ========================================== -->
+
+    <header class="visualizer-header">
+
+        <div>
+
+            <div class="structure-label">
+                LINKED LIST / 03
+            </div>
+
+            <h1>
+                Circular Linked List
+            </h1>
+
+            <p>
+                Each node stores data and a pointer to the next node,
+                with the last node pointing back to the head.
+            </p>
+
+        </div>
+
+        <div class="complexity">
+
+            <span>INSERT</span>
+            <b>O(1) / O(n)</b>
+
+            <span>SEARCH</span>
+            <b>O(n)</b>
+
+            <span>DELETE</span>
+            <b>O(1) / O(n)</b>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         CONTROLS
+    ========================================== -->
+
+    <section class="control-panel">
+
+        <!-- VALUE -->
+
+        <div class="input-block">
+
+            <label>VALUE</label>
+
+            <input
+                type="number"
+                id="valueInput"
+                placeholder="Enter value"
+            >
+
+        </div>
+
+
+        <!-- POSITION -->
+
+        <div class="input-block position-input">
+
+            <label>POSITION</label>
+
+            <input
+                type="number"
+                id="positionInput"
+                placeholder="0"
+                min="0"
+            >
+
+        </div>
+
+
+        <!-- INSERT -->
+
+        <div class="operation-group">
+
+            <span class="operation-label">
+                INSERT
+            </span>
+
+            <div class="buttons">
+
+                <button
+                    id="insertFrontBtn"
+                    class="btn insert"
+                >
+                    FRONT
+                </button>
+
+                <button
+                    id="insertEndBtn"
+                    class="btn insert"
+                >
+                    END
+                </button>
+
+                <button
+                    id="insertPositionBtn"
+                    class="btn insert"
+                >
+                    AT POSITION
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELETE -->
+
+        <div class="operation-group">
+
+            <span class="operation-label delete-label">
+                DELETE
+            </span>
+
+            <div class="buttons">
+
+                <button
+                    id="deleteFrontBtn"
+                    class="btn delete"
+                >
+                    FRONT
+                </button>
+
+                <button
+                    id="deleteEndBtn"
+                    class="btn delete"
+                >
+                    END
+                </button>
+
+                <button
+                    id="deletePositionBtn"
+                    class="btn delete"
+                >
+                    AT POSITION
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- OTHER -->
+
+        <div class="operation-group">
+
+            <span class="operation-label other-label">
+                OTHER
+            </span>
+
+            <div class="buttons">
+
+                <button
+                    id="searchBtn"
+                    class="btn search"
+                >
+                    SEARCH
+                </button>
+
+                <button
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         STATUS
+    ========================================== -->
+
+    <section class="status-bar">
+
+        <div class="status-message">
+
+            <span class="status-indicator"></span>
+
+            <span id="statusText">
+                Ready. Enter a value and choose an operation.
+            </span>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <span>
+                    SIZE
+                </span>
+
+                <strong id="sizeValue">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span>
+                    HEAD
+                </span>
+
+                <strong id="headValue">
+                    NULL
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         VISUALIZATION
+    ========================================== -->
+
+    <section class="visualization">
+
+        <div class="canvas-header">
+
+            <span>
+                MEMORY / POINTER VIEW
+            </span>
+
+            <span class="index-info">
+                LAST NODE → HEAD
+            </span>
+
+        </div>
+
+
+        <div
+            id="listCanvas"
+            class="list-canvas"
+        >
+
+            <div
+                id="emptyState"
+                class="empty-state"
+            >
+
+                <div class="empty-icon">
+                    HEAD → NULL
+                </div>
+
+                <p>
+                    Circular linked list is empty
+                </p>
+
+                <span>
+                    Insert a node to begin
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         OPERATION LOG
+    ========================================== -->
+
+    <section class="operation-log">
+
+        <div class="log-header">
+            OPERATION LOG
+        </div>
+
+        <div id="logContent">
+
+            <div class="log-item muted">
+                Waiting for operation...
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="circular.js"></script>
+
+</body>
+</html>
